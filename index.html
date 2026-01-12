@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkSide Squad | Minecraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: #141416;
+            --accent-color: #7289da; /* Спокойный дискорд-цвет */
+            --accent-hover: #5b6eae;
+            --text-main: #ffffff;
+            --text-sec: #a0a0a0;
+            --minecraft-green: #3a8c3a; /* Затемненный зеленый для акцента */
+            --border-color: #2a2a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый эффект (сетка) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--text-sec);
+        }
+
+        .nav-links a {
+            color: var(--text-sec);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, rgba(114, 137, 218, 0.08) 0%, transparent 70%);
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: #444; /* Эффект затемнения */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sec);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px; /* Строгие углы */
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Секция "О нас" */
+        .features {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--text-sec);
+            font-size: 0.95rem;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-sec);
+            font-size: 0.9rem;
+        }
+
+        .creator-link {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--text-sec);
+            transition: 0.3s;
+        }
+
+        .creator-link:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* Адаптив для телефонов */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .btn { width: 100%; margin: 10px 0 0 0; text-align: center; }
+            .btn-outline { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Welcome to<br>the Dark<span>Side</span></h1>
+        <p>Элитное сообщество Minecraft. Строгий отбор, адекватная администрация и приватная атмосфера.</p>
+        <div>
+            <a href="https://discord.gg/yXDjBpjK" class="btn" target="_blank">Вступить в Discord</a>
+            </div>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>01. Community</h3>
+            <p>Мы ценим качество, а не количество. В DarkSide собираются только те, кто действительно умеет играть и общаться.</p>
+        </div>
+        <div class="card">
+            <h3>02. Stability</h3>
+            <p>Наш сквад ориентирован на долгосрочную игру без вайпов отношений и доверия. Стабильность — наш приоритет.</p>
+        </div>
+        <div class="card">
+            <h3>03. Hierarchy</h3>
+            <p>Четкая структура, понятные правила и отсутствие хаоса. Каждый знает свое место и свои задачи.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DarkSide Squad. Все права защищены.</p>
+        <br>
+        <p>Created by <a href="https://t.me/eucerinn" class="creator-link" target="_blank">@eucerinn</a></p>
+    </footer>
+
+</body>
+</html>
